@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crônica das Brumas — Jornada Prévia em Baróvia</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap');
+
+  :root {
+    --bg-dark: #0b090c;
+    --bg-card: #151218;
+    --bg-card-hover: #1e1923;
+    --bg-input: #0e0c10;
+    --border: #2c2431;
+    --border-gold: #8c6b32;
+    --gold: #d4af6a;
+    --gold-dim: #9c7e44;
+    --crimson: #8a1c24;
+    --crimson-light: #b82935;
+    --text-main: #e6dfd5;
+    --text-muted: #9e9589;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--bg-dark);
+    background-image: 
+      radial-gradient(circle at 18% 12%, rgba(138, 28, 36, 0.14), transparent 42%),
+      radial-gradient(circle at 82% 88%, rgba(140, 107, 50, 0.09), transparent 46%);
+    color: var(--text-main);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.65;
+    min-height: 100vh;
+    padding-bottom: 64px;
+  }
+
+  .container {
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 24px 18px;
+  }
+
+  header {
+    text-align: center;
+    padding: 36px 20px 28px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+  }
+
+  header::after {
+    content: "✦ ❖ ✦";
+    display: block;
+    color: var(--gold-dim);
+    font-size: 14px;
+    letter-spacing: 8px;
+    margin-top: 14px;
+  }
+
+  h1, h2, h3, .font-cinzel {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.04em;
+  }
+
+  header h1 {
+    font-size: clamp(1.75rem, 4vw, 2.45rem);
+    color: var(--gold);
+    font-weight: 700;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    margin-bottom: 8px;
+  }
+
+  header p {
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 1.06rem;
+    max-width: 660px;
+    margin: 0 auto;
+  }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  }
+
+  .card-gold {
+    border-color: var(--border-gold);
+  }
+
+  .section-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+  }
+
+  .field label {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .field input, textarea {
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text-main);
+    padding: 11px 13px;
+    font-family: 'Crimson Pro', serif;
+    font-size: 1.02rem;
+    transition: border-color 0.2s;
+  }
+
+  .field input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 82px;
+    margin-top: 8px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--crimson), #5e1117);
+    color: #f5efe6;
+    border: 1px solid #a82832;
+    border-radius: 6px;
+    padding: 12px 24px;
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: 0.96rem;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn:hover {
+    background: linear-gradient(135deg, var(--crimson-light), #73151c);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(138, 28, 36, 0.45);
+  }
+
+  .btn-gold {
+    background: linear-gradient(135deg, #8c6b32, #5c441c);
+    border-color: var(--gold);
+    color: #fff8eb;
+  }
+
+  .btn-gold:hover {
+    background: linear-gradient(135deg, #a6803e, #705323);
+    box-shadow: 0 4px 16px rgba(212, 175, 106, 0.3);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    padding: 9px 15px;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--gold-dim);
+    color: var(--text-main);
+    background: rgba(255,255,255,0.03);
+    box-shadow: none;
+  }
+
+  .progress-wrap {
+    margin-bottom: 22px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: #1d1821;
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--crimson), var(--gold));
+    width: 0%;
+    transition: width 0.35s ease;
+  }
+
+  .scene-narration {
+    background: rgba(10, 9, 12, 0.8);
+    border-left: 3px solid var(--gold);
+    padding: 18px 20px;
+    margin: 14px 0 22px;
+    font-style: italic;
+    color: #e0d7ca;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .scene-narration p + p {
+    margin-top: 10px;
+  }
+
+  .sub-scene-block {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+  }
+
+  .sub-scene-block h4 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 0.96rem;
+    margin-bottom: 6px;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .option-card {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .option-card:hover {
+    border-color: var(--gold-dim);
+    background: var(--bg-card-hover);
+  }
+
+  .option-card.selected {
+    border-color: var(--gold);
+    background: rgba(212, 175, 106, 0.09);
+    box-shadow: inset 0 0 0 1px rgba(212, 175, 106, 0.28);
+  }
+
+  .option-title {
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 1.02rem;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .option-desc {
+    font-size: 0.99rem;
+    color: var(--text-main);
+    line-height: 1.55;
+  }
+
+  /* Tarokka Draw Styling */
+  .tarokka-stage {
+    text-align: center;
+    padding: 22px 16px;
+    background: radial-gradient(circle at center, rgba(212, 175, 106, 0.08), rgba(10, 9, 12, 0.9));
+    border: 1px solid var(--border-gold);
+    border-radius: 8px;
+    margin: 16px 0;
+  }
+
+  .tarokka-card-frame {
+    max-width: 340px;
+    margin: 18px auto 0;
+    background: linear-gradient(160deg, #1b1620, #0d0a10);
+    border: 2px solid var(--gold);
+    border-radius: 10px;
+    padding: 22px 18px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.85), inset 0 0 18px rgba(212, 175, 106, 0.12);
+    animation: fadeIn 0.45s ease;
+  }
+
+  .tarokka-deck-tag {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--gold-dim);
+    margin-bottom: 6px;
+  }
+
+  .tarokka-card-name {
+    font-family: 'Cinzel', serif;
+    font-size: 1.35rem;
+    font-weight: 900;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .tarokka-card-sub {
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tarokka-reading {
+    font-size: 1rem;
+    color: var(--text-main);
+    text-align: left;
+    line-height: 1.58;
+  }
+
+  .revelation-box {
+    margin-top: 20px;
+    background: rgba(138, 28, 36, 0.14);
+    border: 1px solid rgba(184, 41, 53, 0.45);
+    border-radius: 6px;
+    padding: 16px 19px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .revelation-box h4 {
+    font-family: 'Cinzel', serif;
+    color: #e69d9d;
+    font-size: 0.92rem;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .optional-box {
+    margin-top: 18px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px dashed var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+
+  .optional-toggle {
+    background: none;
+    border: none;
+    color: var(--gold);
+    font-family: 'Inter', sans-serif;
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+  }
+
+  .optional-toggle:hover {
+    text-decoration: underline;
+  }
+
+  .nav-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    flex-wrap: wrap;
+  }
+
+  .hidden {
+    display: none !important;
+  }
+
+  /* Summary / Dossier Styling */
+  .dossier-header {
+    text-align: center;
+    border-bottom: 2px solid var(--border-gold);
+    padding-bottom: 18px;
+    margin-bottom: 22px;
+  }
+
+  .dossier-header h2 {
+    color: var(--gold);
+    font-size: 1.7rem;
+    margin-bottom: 4px;
+  }
+
+  .dossier-meta {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.86rem;
+    color: var(--text-muted);
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .summary-pill {
+    background: var(--bg-input);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 13px 15px;
+  }
+
+  .summary-pill strong {
+    display: block;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .chronicle-text {
+    background: rgba(10, 9, 12, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+
+  .chronicle-text h3 {
+    color: var(--gold);
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+
+  .chronicle-text p {
+    margin-bottom: 12px;
+    text-align: justify;
+  }
+
+  .timeline-item {
+    border-left: 2px solid var(--border-gold);
+    padding-left: 16px;
+    margin-bottom: 18px;
+  }
+
+  .timeline-item h4 {
+    font-family: 'Cinzel', serif;
+    color: var(--gold);
+    font-size: 1.02rem;
+    margin-bottom: 4px;
+  }
+
+  .timeline-item .rp-quote {
+    font-style: italic;
+    color: #d6c7ad;
+    background: rgba(212, 175, 106, 0.07);
+    padding: 9px 13px;
+    border-radius: 4px;
+    margin-top: 8px;
+    font-size: 0.96rem;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #1f2b20;
+    border: 1px solid #4c8c50;
+    color: #e3f5e4;
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    z-index: 999;
+    animation: fadeIn 0.25s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Print / PDF Stylesheet */
+  @media print {
+    body {
+      background: #ffffff !important;
+      color: #1a1a1a !important;
+      font-size: 11.5pt;
+      padding: 0;
+    }
+    .no-print, header, #setup-screen, #scene-screen, .nav-actions, .toast {
+      display: none !important;
+    }
+    #result-screen {
+      display: block !important;
+    }
+    .container {
+      max-width: 100%;
+      padding: 0;
+    }
+    .card {
+      background: #ffffff !important;
+      border: 1px solid #8c6b32 !important;
+      box-shadow: none !important;
+      color: #1a1a1a !important;
+      padding: 18px;
+    }
+    .dossier-header h2, .summary-pill strong, .chronicle-text h3, .timeline-item h4 {
+      color: #5c1218 !important;
+    }
+    .dossier-meta, .section-label {
+      color: #4a4a4a !important;
+    }
+    .summary-pill, .chronicle-text {
+      background: #faf8f5 !important;
+      border: 1px solid #d4cbbd !important;
+      color: #1a1a1a !important;
+    }
+    .timeline-item .rp-quote {
+      background: #f2ece1 !important;
+      color: #2c261e !important;
+      border-left: 3px solid #8c6b32;
+    }
+    .revelation-box {
+      background: #fdf4f4 !important;
+      border: 1px solid #b82935 !important;
+      color: #1a1a1a !important;
+    }
+    .revelation-box h4 {
+      color: #8a1c24 !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header class="no-print">
+    <h1>Crônica das Brumas</h1>
+    <p>Sua jornada prévia em Baróvia antes da sessão. Cada escolha molda o que você viveu, o que descobriu por trás dos muros de Krezk e o resgate que o aguarda.</p>
+  </header>
+
+  <!-- TELA 0: PORTÃO DE SENHA -->
+  <section id="lock-screen" class="card card-gold" style="max-width: 520px; margin: 0 auto 22px;">
+    <span class="section-label">Acesso Restrito à Mesa</span>
+    <h2 style="color: var(--gold); margin-bottom: 6px;">Selo das Brumas</h2>
+    <p style="color: var(--text-muted); font-size: 0.98rem;">Insira a palavra-passe fornecida pelo Mestre para atravessar as brumas e iniciar a criação do seu personagem.</p>
+
+    <div class="field" style="margin-top: 18px;">
+      <label for="access-password">Senha de Acesso *</label>
+      <input type="password" id="access-password" placeholder="Digite a senha da campanha..." onkeydown="if(event.key==='Enter') unlockChronicle()">
+    </div>
+
+    <div style="margin-top: 22px; display: flex; justify-content: flex-end;">
+      <button type="button" class="btn" onclick="unlockChronicle()">Romper o Selo ➔</button>
+    </div>
+  </section>
+
+  <!-- TELA 1: CONFIGURAÇÃO INICIAL -->
+  <section id="setup-screen" class="card card-gold hidden">
+    <span class="section-label">Preparação Pré-Sessão</span>
+    <h2 style="color: var(--gold); margin-bottom: 6px;">Quem Caminha na Névoa?</h2>
+    <p style="color: var(--text-muted); font-size: 0.98rem;">Informe apenas o nome e a classe do seu personagem para iniciar sua jornada completa até Krezk.</p>
+
+    <div class="form-grid">
+      <div class="field">
+        <label for="char-name">Nome do Personagem *</label>
+        <input type="text" id="char-name" placeholder="Ex.: Kaelen, Dorian, Sorin...">
+      </div>
+      <div class="field">
+        <label for="char-class">Classe / Arquétipo *</label>
+        <input type="text" id="char-class" placeholder="Ex.: Patrulheiro, Clérigo, Ladino...">
+      </div>
+    </div>
+
+    <div style="margin-top: 24px; display: flex; justify-content: flex-end;">
+      <button type="button" class="btn" onclick="startJourney()">Entrar nas Brumas ➔</button>
+    </div>
+  </section>
+
+  <!-- TELA 2: CENAS INTERATIVAS -->
+  <section id="scene-screen" class="hidden">
+    <div class="progress-wrap no-print">
+      <div class="progress-meta">
+        <span id="progress-title">Cena 1 de 9</span>
+        <span id="progress-percent">0% concluído</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="card card-gold" id="scene-card">
+      <span class="section-label" id="scene-tag">Capítulo I</span>
+      <h2 id="scene-title" style="color: var(--gold); font-size: 1.48rem;">Título da Cena</h2>
+      
+      <div class="scene-narration" id="scene-narration"></div>
+
+      <div id="scene-extra-block"></div>
+
+      <p id="scene-prompt-label" style="font-family: 'Inter', sans-serif; font-size: 0.86rem; color: var(--gold); margin-bottom: 12px; font-weight: 600;">
+        Diante dessa situação, qual decisão molda o seu destino?
+      </p>
+
+      <div class="options-list" id="options-list"></div>
+
+      <!-- Área exclusiva para o sorteio real de Tarokka na Cena VII -->
+      <div id="tarokka-area" class="tarokka-stage hidden">
+        <p style="font-family: 'Inter', sans-serif; font-size: 0.86rem; color: var(--text-muted); margin-bottom: 14px;">
+          Madame Eva embaralha as 54 lâminas desgastadas sobre o pano escuro e estende a mão: <em>“Escolha uma carta, viajante — o acaso desta terra não erra.”</em>
+        </p>
+        <button type="button" class="btn btn-gold" id="btn-draw-tarokka" onclick="drawTarokkaCard()">
+          🃏 Puxar Carta do Baralho Tarokka
+        </button>
+        <div id="tarokka-result-card" class="tarokka-card-frame hidden"></div>
+      </div>
+
+      <div class="optional-box">
+        <button type="button" class="optional-toggle" onclick="toggleOptionalRp()">
+          <span id="toggle-icon">＋</span> Aperfeiçoar cena: escrever o que você faria ou diria nessa situação (opcional)
+        </button>
+        <div id="optional-rp-wrap" class="hidden" style="margin-top: 10px;">
+          <textarea id="player-rp" placeholder="Se quiser detalhar ainda mais: como seu personagem agiu nessa cena? O que ele disse, sentiu ou fez naquele instante?"></textarea>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-ghost" id="btn-prev" onclick="prevScene()">← Cena Anterior</button>
+        <button type="button" class="btn" id="btn-next" onclick="nextScene()">Confirmar Escolha ➔</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA 3: RESULTADO FINAL (PDF + TEXTO) -->
+  <section id="result-screen" class="hidden">
+    <div class="card card-gold" id="printable-dossier">
+      <div class="dossier-header">
+        <span class="section-label">Registro de Sobrevivência em Baróvia</span>
+        <h2 id="res-char-title">Dossiê do Viajante</h2>
+        <div class="dossier-meta" id="res-char-subtitle">Classe • Jornada até Krezk</div>
+      </div>
+
+      <div class="summary-grid" id="res-pills"></div>
+
+      <div class="chronicle-text">
+        <h3>Relato Completo da Sua Jornada</h3>
+        <div id="res-story"></div>
+      </div>
+
+      <div class="revelation-box" style="margin-bottom: 22px;">
+        <h4>O Que Você Sabe Sobre a Toca dos Lobisomens (e Seu Ponto Cego)</h4>
+        <p id="res-werewolf-intel"></p>
+      </div>
+
+      <div style="margin-top: 22px;">
+        <h3 style="color: var(--gold); font-size: 1.15rem; margin-bottom: 14px;">Consequências e Descobertas Passo a Passo</h3>
+        <div id="res-timeline"></div>
+      </div>
+    </div>
+
+    <div class="card no-print" style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center;">
+      <div>
+        <strong style="color: var(--gold); font-family: 'Cinzel', serif; display: block;">Enviar ao Mestre</strong>
+        <span style="font-family: 'Inter', sans-serif; font-size: 0.82rem; color: var(--text-muted);">Gere o PDF para enviar ao Mestre ou copie o texto completo para colar na conversa.</span>
+      </div>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <button type="button" class="btn btn-ghost" onclick="restartAll()">Refazer Escolhas</button>
+        <button type="button" class="btn btn-gold" onclick="copyFullText()">📋 Copiar Texto Completo</button>
+        <button type="button" class="btn" onclick="window.print()">📄 Gerar / Salvar PDF</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+// =========================================================================
+// CONFIGURAÇÃO DE SENHA DO MESTRE
+// Altere o valor abaixo entre aspas para definir a senha da sua mesa:
+const CAMPAIGN_PASSWORD = "STRAHD2026";
+// =========================================================================
+
+function unlockChronicle() {
+  const input = document.getElementById('access-password').value.trim();
+  if (!input) {
+    showToast('Digite a senha fornecida pelo Mestre.');
+    return;
+  }
+  if (input !== CAMPAIGN_PASSWORD) {
+    showToast('Senha incorreta. As brumas permanecem fechadas.');
+    document.getElementById('access-password').value = '';
+    document.getElementById('access-password').focus();
+    return;
+  }
+  document.getElementById('lock-screen').classList.add('hidden');
+  document.getElementById('setup-screen').classList.remove('hidden');
+}
+
+// Baralho completo de 54 cartas do Tarokka de Curse of Strahd (14 Baralho Alto + 40 Baralho Comum)
+// Todas as leituras entregam um "Sinal do Que Está Por Vir no Caminho" sem spoilers e sem relação com o Vistani.
+const TAROKKA_DECK = [
+  // 14 Cartas do Baralho Alto (High Deck)
+  { deck: "Baralho Alto", name: "O Artefato", sub: "A Chave Esquecida", omen: "Madame Eva ergue a sobrancelha ao ver o brilho metálico na carta: “Algo que parece apenas peso morto ou lembrança antiga vai cobrar importância quando uma porta se fechar diante de você. Nem toda ferramenta serve para ferir — algumas servem para abrir o que estava selado.”" },
+  { deck: "Baralho Alto", name: "A Besta", sub: "O Instinto Sem Rédeas", omen: "A anciã passa o dedo sobre o lobo de olhos em brasa: “A fúria que ruge por fora muitas vezes é espelho do que ameaça tomar conta por dentro. Nos próximos passos, a diferença entre sobreviver e se perder será saber quando morder e quando segurar a mão.”" },
+  { deck: "Baralho Alto", name: "O Quebrado", sub: "A Fissura no Caminho", omen: "Ela observa a figura partida ao meio: “Você encontrará algo — ou alguém — que já foi inteiro e hoje sobrevive em pedaços. Não julgue pela aparência arruinada: o que está rachado às vezes guarda a única verdade que restou de pé.”" },
+  { deck: "Baralho Alto", name: "O Senhor das Trevas", sub: "O Olhar do Vale", omen: "O rosto de Madame Eva permanece imóvel: “Há olhos que acompanham o tabuleiro inteiro sem precisar descer da torre. Avance sabendo que suas escolhas ecoam mais longe do que o alcance da sua vista.”" },
+  { deck: "Baralho Alto", name: "O Donjon", sub: "A Cela Invisível", omen: "Ela toca as grades desenhadas na lâmina: “Nem toda prisão nesta terra é feita de ferro e pedra. Cuidado com as promessas que parecem abrigo fácil — algumas portas se trancam por dentro depois que você entra.”" },
+  { deck: "Baralho Alto", name: "A Vidente", sub: "A Névoa Entreaberta", omen: "Os olhos leitosos de Madame Eva parecem atravessar você: “Você verá um sinal claro antes que a tempestade caia, mas ninguém poderá caminhar por você. Quando a escolha surgir entre o atalho seguro e o passo difícil, lembre-se desta mesa.”" },
+  { deck: "Baralho Alto", name: "O Fantasma", sub: "O Eco do Que Não Partiu", omen: "Ela gira a carta devagar: “O passado deste vale nunca fica enterrado por muito tempo. Um erro ou juramento antigo cruzará o seu caminho, exigindo que você decida se vai repetir a história ou rompê-la.”" },
+  { deck: "Baralho Alto", name: "O Carrasco", sub: "O Preço da Sentença", omen: "A lâmina suspensa brilha à luz da vela: “Uma decisão sem volta se aproxima no horizonte. Alguém precisará assumir o peso de cortar o nó quando ninguém mais tiver coragem de erguer a mão.”" },
+  { deck: "Baralho Alto", name: "O Cavaleiro", sub: "A Encruzilhada em Movimento", omen: "Ela aponta para o cavaleiro na névoa: “O caminho adiante não permitirá que você fique parado esperando o céu clarear. Uma mudança brusca de rumo vai testar a rapidez com que você confia nos próprios instintos.”" },
+  { deck: "Baralho Alto", name: "O Inocente", sub: "A Centelha na Cinza", omen: "Madame Eva suaviza a voz por um instante: “Mesmo onde tudo parece corrompido, existe algo frágil que ainda merece ser protegido. Defender o que não tem garras pode abrir portas que nenhuma espada forçaria.”" },
+  { deck: "Baralho Alto", name: "A Marionete", sub: "Os Fios Ocultos", omen: "Ela bate a unha na figura presa por cordas: “Nem todo inimigo age por vontade própria, e nem todo sorriso vem sem alguém puxando os fios atrás da cortina. Observe quem dá as ordens antes de atacar quem apenas obedece.”" },
+  { deck: "Baralho Alto", name: "As Brumas", sub: "O Véu do Incerto", omen: "A anciã sorri de canto de boca: “O futuro diante de você ainda se move como fumaça sobre água parada. Nada está escrito em pedra — o próximo passo que você der no escuro vai decidir qual rosto a névoa mostrará.”" },
+  { deck: "Baralho Alto", name: "O Corvo", sub: "As Asas Silenciosas", omen: "Um leve estalo ecoa fora da tenda enquanto ela vira a carta: “Você não caminha tão despercebido quanto imagina. Olhos silenciosos observam quem age com honra no escuro — e ajuda inesperada pode surgir se você não trair a própria palavra.”" },
+  { deck: "Baralho Alto", name: "A Tentadora", sub: "O Brilho no Pântano", omen: "Ela afasta a carta um palmo para o lado: “Uma oferta sedutora, um atalho rápido ou uma verdade pela metade surgirá para testar o que você realmente valoriza. Nem tudo que brilha na neblina guia para casa.”" },
+
+  // 40 Cartas do Baralho Comum — Naipe de Espadas (10)
+  { deck: "Espadas (Glifos de Aço)", name: "1 de Espadas — O Vingador", sub: "O Fio da Retribuição", omen: "Madame Eva observa a lâmina erguida: “A vontade de acertar contas será forte nos próximos dias, mas cuidado para que a pressa de golpear não deixe suas costas descobertas.”" },
+  { deck: "Espadas (Glifos de Aço)", name: "2 de Espadas — O Paladino", sub: "O Juramento Posto à Prova", omen: "Ela toca o escudo na carta: “Manter um princípio firme quando tudo ao redor apodrece custa caro — mas será exatamente essa firmeza que fará outros caminharem ao seu lado.”" },
+  { deck: "Espadas (Glifos de Aço)", name: "3 de Espadas — O Soldado", sub: "A Disciplina na Linha de Frente", omen: "A anciã assente devagar: “Você enfrentará momentos em que sobreviver dependerá menos de heroísmo solitário e mais de segurar posição junto de quem estiver ao seu alcance.”" },
+  { deck: "Espadas (Glifos de Aço)", name: "4 de Espadas — O Mercenário", sub: "O Valor da Palavra", omen: "Ela aponta para a moeda e a espada: “Numa terra onde ouro pouco compra, o verdadeiro preço de uma aliança é cumprir o que se promete quando o perigo aperta.”" },
+  { deck: "Espadas (Glifos de Aço)", name: "5 de Espadas — O Mirmidão", sub: "A Fúria Cega", omen: "Madame Eva franze o cenho: “Força sem direção apenas abre caminho para a própria queda. Escolha bem contra quem e quando erguer sua arma.”" },
+  { deck: "Espadas (Glifos de Aço)", name: "6 de Espadas — O Berserker", sub: "O Limite da Resistência", omen: "Ela observa o guerreiro cercado: “Haverá uma hora em que recuar parecerá impossível; lembre-se de que suportar o impacto sem perder a cabeça vale mais do que golpear sem pensar.”" },
+  { deck: "Espadas (Glifos de Aço)", name: "7 de Espadas — O Encapuzado", sub: "Passos nas Sombras", omen: "A anciã baixa a voz: “Nem toda batalha se vence fazendo barulho na porta da frente. Saber calar, observar e escolher o instante certo poupará sangue seu.”" },
+  { deck: "Espadas (Glifos de Aço)", name: "8 de Espadas — O Ditador", sub: "O Peso do Comando", omen: "Ela toca a coroa de ferro: “Você cruzará com vontades rígidas que exigem submissão ou confronto. Prepare-se para decidir quando dobrar o joelho por prudência e quando dizer não.”" },
+  { deck: "Espadas (Glifos de Aço)", name: "9 de Espadas — O Torturador", sub: "A Sombra da Crueldade", omen: "Madame Eva vira a carta com cautela: “O sofrimento alheio será usado como isca ou aviso no seu caminho. Não deixe que o horror alheio roube sua lucidez.”" },
+  { deck: "Espadas (Glifos de Aço)", name: "Mestre de Espadas — O Guerreiro", sub: "A Lâmina Temperada", omen: "Ela sorri levemente: “As provações que você já atravessou afiaram seus reflexos. O que vem adiante exigirá tudo o que você aprendeu na estrada.”" },
+
+  // Naipe de Moedas (10)
+  { deck: "Moedas (Glifos de Ouro)", name: "1 de Moedas — O Estelionatário", sub: "A Meia-Verdade", omen: "Madame Eva bate o dedo na carta: “Nem tudo o que você ouviu pelas estradas deste vale é inteiro verdade. Uma informação que você carrega tem uma falha oculta — descubra-a antes de apostar a vida nela.”" },
+  { deck: "Moedas (Glifos de Ouro)", name: "2 de Moedas — O Filantropo", sub: "A Mão Estendida", omen: "Ela observa as moedas repartidas: “Dar apoio a quem parece não ter nada a oferecer em troca pode render exatamente a ajuda de que você precisará mais adiante.”" },
+  { deck: "Moedas (Glifos de Ouro)", name: "3 de Moedas — O Mercador", sub: "A Troca Inevitável", omen: "A anciã inclina a cabeça: “Nada se ganha em Baróvia sem ceder algo em troca. Pergunte-se desde já o que você está disposto a pagar para conseguir o que busca.”" },
+  { deck: "Moedas (Glifos de Ouro)", name: "4 de Moedas — O Comerciante", sub: "O Cálculo Frio", omen: "Ela aponta para a balança: “A cautela e o senso prático vão salvá-lo de armadilhas que derrubam os apressados. Pese cada risco antes de dar o passo.”" },
+  { deck: "Moedas (Glifos de Ouro)", name: "5 de Moedas — O Membro da Guilda", sub: "A Força do Conjunto", omen: "Madame Eva junta duas bordas da carta: “Sozinho, o viajante vira presa fácil nas encostas. Você precisará unir forças com estranhos que carregam habilidades diferentes das suas.”" },
+  { deck: "Moedas (Glifos de Ouro)", name: "6 de Moedas — O Mendigo", sub: "A Escassez", omen: "Ela toca os trapos desenhados na lâmina: “A falta de recursos vai obrigá-lo a improvisar. O que parece simples ou gasto na sua mochila pode valer mais do que parece.”" },
+  { deck: "Moedas (Glifos de Ouro)", name: "7 de Moedas — O Ladrão", sub: "O Que Se Toma no Escuro", omen: "A anciã estreita os olhos: “Alguém esconde algo valioso bem debaixo do nariz de todos — e outra pessoa vigia para ver quem tentará pegar.”" },
+  { deck: "Moedas (Glifos de Ouro)", name: "8 de Moedas — O Coletor de Impostos", sub: "A Dívida Cobrada", omen: "Ela suspira baixo: “Toda escolha deixada para trás em Baróvia acaba mandando cobrança. Esteja pronto para responder pelo que você já fez neste vale.”" },
+  { deck: "Moedas (Glifos de Ouro)", name: "9 de Moedas — O Avarento", sub: "O Apego Perigoso", omen: "Madame Eva balança a cabeça: “Segurar firme demais o que você teme perder pode impedi-lo de agarrar o que realmente importa na hora crítica.”" },
+  { deck: "Moedas (Glifos de Ouro)", name: "Mestre de Moedas — O Ladino", sub: "A Brecha no Muro", omen: "Ela sorri com astúcia: “Onde outros veem apenas pedra fechada e risco mortal, você encontrará uma brecha estreita — desde que tenha olhos atentos para vê-la.”" },
+
+  // Naipe de Copas (10)
+  { deck: "Copas (Glifos de Sangue)", name: "1 de Copas — O Transmutador", sub: "A Mudança Sob Pressão", omen: "Madame Eva observa o cálice transformado: “Você não sairá das próximas encostas igual entrou. Uma provação iminente vai revelar uma face sua que ainda dormia.”" },
+  { deck: "Copas (Glifos de Copas)", name: "2 de Copas — O Adivinho", sub: "O Sinal Antecipado", omen: "Ela toca a água parada na carta: “Preste atenção aos detalhes pequenos antes de agir — um detalhe aparentemente comum vai denunciar o perigo antes do ataque.”" },
+  { deck: "Copas (Glifos de Sangue)", name: "3 de Copas — O Encantador", sub: "A Voz Que Convence", omen: "A anciã inclina-se para frente: “Palavras bem escolhidas abrirão mais portas nos próximos encontros do que ameaças ou aço desembainhado.”" },
+  { deck: "Copas (Glifos de Sangue)", name: "4 de Copas — O Abjurador", sub: "O Escudo Invisível", omen: "Ela passa a mão sobre o círculo protetor: “Haverá um momento em que proteger a si mesmo e aos outros será mais decisivo do que avançar às cegas.”" },
+  { deck: "Copas (Glifos de Sangue)", name: "5 de Copas — O Elementalista", sub: "A Força Indomável", omen: "Madame Eva aponta para o vento e a chama: “O terreno e o clima das montanhas não são meros cenários — eles vão testar sua resistência tanto quanto qualquer criatura.”" },
+  { deck: "Copas (Glifos de Sangue)", name: "6 de Copas — O Evocador", sub: "O Impacto Súbito", omen: "Ela estala os dedos sobre a mesa: “Quando o confronto estourar, tudo acontecerá rápido demais para hesitar. Guarde sua melhor carta para o instante decisivo.”" },
+  { deck: "Copas (Glifos de Sangue)", name: "7 de Copas — O Ilusionista", sub: "A Aparência Enganosa", omen: "A anciã avisa em tom grave: “Nem tudo o que você vê ou acredita saber sobre o inimigo corresponde à realidade. Desconfie das primeiras impressões.”" },
+  { deck: "Copas (Glifos de Sangue)", name: "8 de Copas — O Necromante", sub: "A Fronteira Entre Vida e Morte", omen: "Ela toca a caveira na lâmina: “Neste domínio, a linha entre vivos e mortos é fina demais. Respeite o que jaz no escuro para não despertá-lo.”" },
+  { deck: "Copas (Glifos de Sangue)", name: "9 de Copas — O Conjurador", sub: "O Chamado Atendido", omen: "Madame Eva observa o portal na carta: “Você está prestes a cruzar com pessoas que buscam exatamente o tipo de coragem ou conhecimento que você traz.”" },
+  { deck: "Copas (Glifos de Sangue)", name: "Mestre de Copas — O Mago", sub: "O Conhecimento Como Arma", omen: "Ela assente com respeito: “Compreender a natureza do perigo antes de enfrentá-lo será a chave para sobreviver ao que espera nas montanhas.”" },
+
+  // Naipe de Báculos (10)
+  { deck: "Báculos (Glifos de Fé)", name: "1 de Báculos — O Monge", sub: "O Passo Sereno", omen: "Madame Eva observa a figura em silêncio: “Manter a mente fria quando o pânico se espalha será sua maior vantagem nos dias que vêm.”" },
+  { deck: "Báculos (Glifos de Fé)", name: "2 de Báculos — O Missionário", sub: "A Luz Carregada no Escuro", omen: "Ela toca a chama pequena na carta: “Mesmo em uma terra sem sol, carregar um propósito claro impede que a névoa apague quem você é.”" },
+  { deck: "Báculos (Glifos de Fé)", name: "3 de Báculos — O Curandeiro", sub: "A Ferida Estancada", omen: "A anciã inclina a cabeça: “Haverá cicatrizes novas antes que esta jornada acabe — saber cuidar das feridas e dos aliados fará toda a diferença.”" },
+  { deck: "Báculos (Glifos de Fé)", name: "4 de Báculos — O Pastor", sub: "A Vigília Sobre os Outros", omen: "Ela aponta para o cajado: “Você terá de escolher entre salvar apenas a própria pele ou assumir responsabilidade por quem está em perigo.”" },
+  { deck: "Báculos (Glifos de Fé)", name: "5 de Báculos — O Druida", sub: "O Pulso Selvagem", omen: "Madame Eva escuta o vento fora da tenda: “As matas e as feras destas montanhas obedecem a leis antigas e brutais. Aprenda a ler os sinais da terra antes de pisar fundo.”" },
+  { deck: "Báculos (Glifos de Fé)", name: "6 de Báculos — O Anarquista", sub: "A Ordem Quebrada", omen: "Ela sorri de leve: “Regras e muros feitos para manter o medo de pé estão prestes a rachar. Esteja pronto para agir quando a ordem aparente falhar.”" },
+  { deck: "Báculos (Glifos de Fé)", name: "7 de Báculos — O Charlatão", sub: "A Máscara Sustentada", omen: "A anciã ergue um dedo: “Nem todos ao seu redor mostram o verdadeiro rosto logo no primeiro aperto de mão. Dê tempo para as ações falarem.”" },
+  { deck: "Báculos (Glifos de Fé)", name: "8 de Báculos — O Bispo", sub: "O Caminho Rígido", omen: "Ela observa o altar antigo: “Crenças antigas neste vale guardam tanto consolo quanto perigo. Não aceite conselhos cegamente só porque vêm em tom solene.”" },
+  { deck: "Báculos (Glifos de Fé)", name: "9 de Báculos — O Traidor", sub: "A Quebra de Confiança", omen: "Madame Eva baixa os olhos para a carta: “Alguém que deveria proteger ou guiar falhou ou vacilou. Mantenha a guarda erguida mesmo quando achar que já chegou a um lugar seguro.”" },
+  { deck: "Báculos (Glifos de Fé)", name: "Mestre de Báculos — O Sacerdote", sub: "A Convicção Inabalável", omen: "Ela recolhe a carta devagar: “Quando todas as luzes parecerem fracas, será a sua convicção interior que impedirá você de recuar diante do escuro.”" }
+];
+
+const state = {
+  charName: '',
+  charClass: '',
+  currentScene: 0,
+  rpOpen: false,
+  answers: {}, // sceneIndex -> { optionIndex, rpText }
+  drawnTarokka: null // objeto da carta sorteada na Cena VII
+};
+
+function getScenes() {
+  const c0 = state.answers[0]?.optionIndex ?? null;
+  const c1 = state.answers[1]?.optionIndex ?? null;
+
+  return [
+    {
+      type: 'choice',
+      tag: 'Cena I • O Primeiro Passo na Névoa',
+      title: 'Quando as Brumas Fecharam o Caminho',
+      narration: `<p>A floresta escurece enquanto as árvores começam a cerrar as fileiras; seus braços cobertos de agulhas convergentes bloqueiam o sol. O manto insidioso de névoa que cobre o solo se converte em paredes cinzentas que silenciosamente o envolvem, até que você não consiga ver mais do que alguns palmos em qualquer direção.</p>
+                  <p>Ao redor, apenas troncos mortos, um lamaçal fétido sem sinal de vida ou esperança. Morcegos cortam o ar úmido, ratos escapam entre as raízes e larvas pálidas começam a prender-se na sola das suas botas. Você se lembra da última vez em que viu um céu aberto antes dessa parede gelada engolir seus passos sem deixar trilha de volta. Desde que cruzou para este vale cercado por montanhas negras e nuvens imóveis, o tempo parece arrastar-se sob uma penumbra eterna.</p>
+                  <p>No instante em que percebeu que a névoa atrás de você era uma parede intransponível e que o cheiro de podridão dominava tudo ao redor, qual foi a sua primeira reação instintiva ao pisar neste lugar?</p>`,
+      options: [
+        {
+          title: 'Tentei forçar a volta e enfrentar o que viesse pela frente',
+          desc: 'Você limpou as larvas da bota com raiva, desembainhou sua arma e tentou cortar caminho de volta pela névoa densa até os pulmões arderem com o ar venenoso — recusando-se a aceitar que estava preso.',
+          pillLabel: 'Tempo em Baróvia',
+          pillValue: 'Poucos dias (Recém-chegado impetuoso)',
+          reveal: 'Tempo definido: Menos de 1 semana em Baróvia. A fúria de quem acabou de ser arrancado do próprio mundo ainda queima no seu peito — você age com urgência e coragem, embora ainda subestime o quão rápido a noite cobra caro por qualquer descuido.',
+          storyFrag: 'chegou há poucos dias pelas Brumas, reagindo com fúria ao tentar cortar caminho de volta pela névoa e recusando-se a aceitar a apatia deste vale'
+        },
+        {
+          title: 'Apaguei qualquer alarde, subi em terreno firme e observei em silêncio',
+          desc: 'Você conteve o pânico, afastou-se do lamaçal buscando pedras altas, limpou seus pertences em silêncio e passou horas estudando o vento, os rastros de ratos e o som da mata antes de dar o próximo passo.',
+          pillLabel: 'Tempo em Baróvia',
+          pillValue: 'Cerca de 3 semanas (Sobrevivente cauteloso)',
+          reveal: 'Tempo definido: Cerca de 3 semanas em Baróvia. Sua prudência inicial manteve você vivo tempo suficiente para aprender as regras não escritas do vale: nunca viajar após o pôr do sol e nunca confiar na primeira luz que aparece.',
+          storyFrag: 'sobrevive neste domínio há cerca de três semanas, tendo reagido ao lamaçal inicial com silêncio e cautela para dominar as leis ocultas da estrada'
+        },
+        {
+          title: 'Aceitei que o mundo de fora ficou para trás e me adaptei ao lodo',
+          desc: 'Você olhou para o céu imóvel, esmagou as larvas sob a bota sem pressa e entendeu que chorar pelo sol não encheria seu cantil. Ajustou sua capa contra a umidade e caminhou para dentro da penumbra como quem já esperava o pior.',
+          pillLabel: 'Tempo em Baróvia',
+          pillValue: 'Mais de 1 estação (Veterano calejado)',
+          reveal: 'Tempo definido: Mais de 3 meses em Baróvia. Meses sem luz endureceram seus instintos — você conhece o ritmo das chuvas frias, o peso da solidão e carrega a certeza de que ninguém entra neste vale por acaso.',
+          storyFrag: 'vaga por Baróvia há mais de uma estação, endurecido desde o primeiro passo no lodo pela certeza sombria de que ninguém é puxado para este vale por acaso'
+        }
+      ]
+    },
+    {
+      type: 'choice',
+      tag: 'Cena II • O Primeiro Refúgio',
+      title: 'As Primeiras Luzes em Meio à Névoa',
+      narration: c0 === 0
+        ? `<p>Depois de deixar o lamaçal inicial para trás, os seus passos encontram o traçado irregular de uma estrada de terra úmida, riscada por rodas antigas e sulcos cheios de água barrenta. O frio gruda na roupa e o estômago cobra cada hora sem descanso decente, enquanto as copas fechadas só deixam vazar claridades fracas e irregulares.</p><p>Ao longe, entre o nevoeiro e as árvores esqueléticas, o ar muda de cheiro — fumaça de lenha, barro molhado ou algo mais pesado e estranho — e silhuetas surgem à frente como uma promessa incerta de abrigo. O que você vê diante de si e onde decide buscar seu primeiro refúgio?</p>`
+        : `<p>Nos seus primeiros dias tentando entender a geografia fechada deste vale, o ar mudou de cheiro entre o nevoeiro e as árvores esqueléticas — fumaça de lenha, barro molhado ou algo mais pesado e estranho — revelando silhuetas de presença humana à frente.</p><p>Cansado, com os sentidos à flor da pele e sem conhecer os costumes desta terra, o que você viu diante de si e onde buscou seu primeiro refúgio?</p>`,
+      options: [
+        {
+          title: 'Casas de madeira escura com tábuas pregadas nas janelas, sob um penhasco onde se ergue uma fortaleza gigantesca',
+          desc: 'As ruas de terra são estreitas e silenciosas; várias janelas estão fechadas com tábuas pregadas às pressas, há o som abafado de alguém chorando atrás de uma porta trancada e, bem acima de tudo, uma muralha de pedra colossal se projeta sobre o abismo como se observasse cada passo lá embaixo.',
+          pillLabel: 'Primeiro Local',
+          pillValue: 'Vila de Baróvia',
+          reveal: 'Local revelado: A Vila de Baróvia. Você sentiu na pele o pavor absoluto que o nome do senhor do castelo provoca nos moradores — e ouviu sussurros de que ele cobiça uma jovem da vila.',
+          storyFrag: 'buscou seu primeiro refúgio na sombria Vila de Baróvia, testemunhando janelas pregadas com tábuas e o peso opressor do Castelo Ravenloft no alto do penhasco'
+        },
+        {
+          title: 'Carroças pintadas com cores gastas e padrões vivos reunidas junto à margem de um rio frio, onde soam cordas e risadas baixas',
+          desc: 'Longe de muros de pedra, o local reúne carroças cobertas de lona e madeira entalhada encostadas na beira da água escura; o brilho amarelado de lanternas balança junto a uma fogueira onde pessoas vestidas com tecidos chamativos e lenços conversam em voz baixa sem o mesmo pavor paralisante das estradas.',
+          pillLabel: 'Primeiro Local',
+          pillValue: 'Acampamento Tser Pool (Vistani)',
+          reveal: 'Local revelado: Acampamento Tser Pool. Você descobriu que os Vistani são os únicos capazes de atravessar as Brumas por vontade própria — mas também carregam antigos pactos, dívidas e segredos.',
+          storyFrag: 'foi acolhido inicialmente junto às fogueiras coloridas do Acampamento Tser Pool, descobrindo que os Vistani caminham pelas Brumas sem o pavor paralisante dos aldeões'
+        },
+        {
+          title: 'Um moinho de pedra antigo e inclinado no alto de uma colina, cercado por corvos imóveis e um cheiro adocicado vindo da chaminé',
+          desc: 'A estrutura de pedra bruta parece torta e esquecida pelo tempo, erguida sobre um morro isolado; corvos escuros observam em silêncio das vigas e das pedras ao redor, enquanto uma fumaça densa sobe pela chaminé carregando um aroma doce e enjoativo que contrasta com o cheiro de terra podre da mata.',
+          pillLabel: 'Primeiro Local',
+          pillValue: 'Velho Moinho de Ossos',
+          reveal: 'Local revelado: O Velho Moinho de Ossos. Algo no olhar das mulheres que ali viviam e nos ossos espalhados perto das pedras fez você recuar antes de provar qualquer alimento — escapando por instinto de uma armadilha terrível.',
+          storyFrag: 'aproximou-se do Velho Moinho de Ossos na colina, recuando por puro instinto diante dos corvos imóveis e do cheiro adocicado antes de cair em uma armadilha'
+        },
+        {
+          title: 'Muros altos de pedra e estacas fechando um povoado no alto de uma encosta, com um sino grave ecoando ao longe e olhares desconfiados sobre quem chega',
+          desc: 'Um assentamento recolhido entre as montanhas e a névoa, protegido por paliçadas e portões pesados mantidos fechados; lá dentro há hortas, casas simples de pedra e madeira, o som de um sino distante vindo do alto do penhasco e vigias que avaliam forasteiros com severidade em vez de sorrisos fáceis.',
+          pillLabel: 'Primeiro Local',
+          pillValue: 'Comuna de Krezk (Primeiro Contato)',
+          reveal: 'Local revelado: Krezk. Você conheceu cedo a rigidez dessa comuna isolada nas montanhas — sabendo que seus portões só se abrem para quem traz algo real ou ajuda verdadeira.',
+          storyFrag: 'teve seu primeiro contato humano diante dos muros severos de Krezk nas montanhas, aprendendo que ali portões fechados só cedem diante de necessidade real'
+        }
+      ]
+    },
+    {
+      type: 'choice',
+      tag: 'Cena III • A Cicatriz da Estrada',
+      title: 'A Provação na Estrada Velha Svalich',
+      narration: c1 === 2
+        ? `<p>Descendo às pressas daquela colina sombria de volta à Estrada Velha Svalich, a floresta fechou-se como uma armadilha. A umidade pesa no ar, os passos abafam-se na lama escura e cada curva da trilha parece esconder algo que já estava esperando antes mesmo de você partir.</p><p>Numa noite fechada, sem o conforto de muros por perto, algo acontece diante dos seus olhos e obriga você a reagir. O que irrompe na trilha escura à sua frente?</p>`
+        : `<p>Depois de deixar o seu primeiro refúgio para trás, a estrada de terra se estende sob árvores altíssimas e galhos entrelaçados que engolem qualquer resto de claridade. Em Baróvia, a estrada nunca é apenas um caminho entre dois pontos — é o lugar onde o vale testa o que há de mais frágil ou teimoso em quem anda por ela.</p><p>Numa noite fechada, sem o conforto de muros por perto, o que irrompe na trilha escura à sua frente e como você reage?</p>`,
+      options: [
+        {
+          title: 'Uma carruagem negra sem cocheiro para diante de você numa encruzilhada — e a porta se abre sozinha',
+          desc: 'Dois cavalos negros de pelagem lustrosa e olhos frios puxam uma carruagem fechada de madeira escura e ferro; não há ninguém conduzindo, não há som de cascos até o instante em que param rente a você, e a maçaneta gira devagar como um convite silencioso. Você recua para a mata fechada recusando o chamado.',
+          pillLabel: 'Cicatriz da Estrada',
+          pillValue: 'Recusa à Carruagem Negra',
+          reveal: 'Você compreendeu que forças poderosas do vale observam e testam viajantes como peças — e que aceitar qualquer convite vindo do castelo significa entregar o próprio destino.',
+          storyFrag: 'recusou o convite silencioso da Carruagem Negra em uma encruzilhada noturna, entendendo que forças sombrias vigiam cada forasteiro'
+        },
+        {
+          title: 'Mãos pálidas e lamacentas rasgam a terra úmida perto de lápides antigas e cercam sua passagem',
+          desc: 'Ao lado de uma clareira tomada por pedras inclinadas e ervas altas, o chão cede e corpos cobertos de barro e trapos velhos se erguem sem pressa, emitindo estertores secos enquanto avançam na direção da sua luz e do seu calor. Você luta e abre caminho pelo bosque antes de ser cercado.',
+          pillLabel: 'Cicatriz da Estrada',
+          pillValue: 'Emboscada de Mortos-Vivos',
+          reveal: 'Você aprendeu que em Baróvia nem os túmulos descansam sem consagração — e que gastar energia sem critério na estrada pode deixá-lo indefeso diante do que vem depois.',
+          storyFrag: 'abriu caminho à força contra mortos-vivos erguidos da lama na Estrada Svalich, aprendendo que nem os túmulos descansam em paz neste domínio'
+        },
+        {
+          title: 'Você flagra um enterro apressado na chuva, sem sino, sem tochas e com olhares aterrorizados para a floresta',
+          desc: 'Entre a cortina de chuva fria e o barro revirado, figuras encapuzadas jogam terra sobre uma cova rasa às pressas, evitando qualquer som alto ou canto fúnebre, enquanto alguém vigia a linha das árvores com uma ferramenta em punho, temendo que o luto chame atenção indesejada.',
+          pillLabel: 'Cicatriz da Estrada',
+          pillValue: 'Testemunha do Luto Silencioso',
+          reveal: 'Você descobriu que neste vale até chorar alto atrai predadores — e entendeu o peso trágico que esmaga cada família isolada atrás de muros.',
+          storyFrag: 'testemunhou um enterro apressado sob chuva fria, compreendendo que neste vale até o luto precisa ser contido para não atrair predadores'
+        },
+        {
+          title: 'Um batedor ferido surge cambaleando da neblina com um aviso cortado antes de desabar',
+          desc: 'Saindo de entre os troncos com as roupas rasgadas por garras e o respirar falho, alguém agarra o seu braço — murmurando fragmentos sobre perseguição noturna e presas na estrada antes de perder as forças nas suas mãos.',
+          pillLabel: 'Cicatriz da Estrada',
+          pillValue: 'O Ferido da Névoa',
+          reveal: 'Você conheceu de perto o custo brutal de quem tenta atravessar trechos isolados sozinho — e guardou o alerta de que caçadores noturnos rondam as trilhas.',
+          storyFrag: 'amparou um batedor ferido que emergiu da neblina com alertas cortados sobre caçadores noturnos, conhecendo o custo de andar desprevenido'
+        }
+      ]
+    },
+    {
+      type: 'choice',
+      tag: 'Cena IV • Rostos na Névoa',
+      title: 'Uma Figura Que Destoava do Medo Comum',
+      narration: `<p>Apesar do isolamento e da desconfiança que pesam sobre cada trilha, nem todo mundo que caminha por Baróvia está encolhido no escuro esperando o fim. Em algum momento da sua passagem pelo vale, você cruzou com alguém que destoava do restante — seja por uma mente afiada que beira a loucura, por séculos de luto silencioso, por uma honra que se recusa a morrer ou pela teimosia de quem ainda luta pelo sustento desta terra.</p>
+                  <p>Foi uma troca rápida ou uma conversa tensa à beira do caminho, mas ficou gravada na sua memória sem que você sequer soubesse o verdadeiro nome daquela pessoa. Entre os encontros abaixo, qual presença cruzou o seu caminho durante a jornada?</p>`,
+      options: [
+        {
+          title: 'Um andarilho de barbas grisalhas e mente estilhaçada nas encostas frias ao norte',
+          desc: 'Nas encostas enevoadas ao norte, você encontrou um homem de vestes gastas e olhar distante cuja mente parece fragmentada — ora murmura sobre guerras e forças vastas além deste vale, ora solta observações assustadoramente lúcidas sobre como enfrentar um tirano imortal sem perder a sanidade.',
+          pillLabel: 'Presença Encontrada',
+          pillValue: 'O Andarilho de Mente Fragmentada nas Encostas',
+          reveal: 'Encontro nas encostas do norte: você guardou a noção de que existem conflitos maiores por trás das aparências e o aviso de que enfrentar o mal de Baróvia exige estratégia e firmeza mental.',
+          storyFrag: 'cruzou caminho com um andarilho de barbas grisalhas e mente estilhaçada nas encostas do norte, guardando seus lampejos lúcidos sobre estratégia e firmeza mental'
+        },
+        {
+          title: 'Um elfo escuro de postura altiva e feições marcadas por séculos de luto silencioso',
+          desc: 'Em um trecho silencioso e sombrio, você conversou com um elfo de pele escura e olhar cansado de séculos, carregando uma dor antiga que não se apaga — falando com lucidez amarga sobre como a maldição de Baróvia corrói quem espera demais, mas mantendo um objetivo teimoso.',
+          pillLabel: 'Presença Encontrada',
+          pillValue: 'O Elfo Escuro de Luto Secular',
+          reveal: 'Encontro com o elfo escuro: você sentiu o peso histórico de Baróvia, compreendendo que as feridas e dívidas deste vale vêm de muito antes da chegada de qualquer forasteiro.',
+          storyFrag: 'conversou com um elfo escuro marcado por séculos de luto silencioso, compreendendo que as dívidas deste vale vêm de muito antes de sua chegada'
+        },
+        {
+          title: 'Um guerreiro de armadura antiga e olhar vazio preso a um juramento que nem a morte encerrou',
+          desc: 'Perto de ruínas tomadas pela neblina ou numa estrada abandonada, você cruzou com uma figura blindada e espectral movida por uma honra tão obstinada que nem a morte conseguiu encerrar — falando com voz grave sobre juramentos quebrados e o preço de abandonar quem confiou em você.',
+          pillLabel: 'Presença Encontrada',
+          pillValue: 'O Guerreiro Antigo Preso a um Juramento',
+          reveal: 'Encontro com o guerreiro jurado: você absorveu um senso severo de dever e palavra empenhada, reforçando sua determinação de não abandonar ninguém para trás.',
+          storyFrag: 'cruzou com um guerreiro antigo de armadura gasta preso a um juramento além da morte, absorvendo sua lição severa sobre honra, dever e o peso de nunca abandonar um aliado'
+        },
+        {
+          title: 'Um velho patriarca áspero de mãos calejadas, atento aos pássaros e ao sustento das terras do oeste',
+          desc: 'Você encontrou um homem idoso, magro e de temperamento ríspido, com mãos marcadas pelo trabalho na terra e olhar atento aos pássaros no céu — irritado com a fraqueza alheia, mas profundamente preocupado com as rotas de suprimento e com o perigo que ronda as encostas do oeste.',
+          pillLabel: 'Presença Encontrada',
+          pillValue: 'O Velho Patriarca Áspero das Terras do Oeste',
+          reveal: 'Encontro com o patriarca do oeste: você ganhou uma noção prática das rotas daquela região e um alerta direto de que os caminhos perto das montanhas estão sob forte ameaça.',
+          storyFrag: 'encontrou um velho patriarca ríspido de mãos calejadas atento aos pássaros, recebendo um alerta prático sobre as ameaças que rondam as rotas e encostas do oeste'
+        }
+      ]
+    },
+    {
+      type: 'choice',
+      tag: 'Cena V • O Laço e o Rastro',
+      title: 'O Vistani Desaparecido e a Busca Pelo Rastro',
+      narration: `<p>Antes que o rumo das montanhas e a ameaça da matilha se tornassem a única urgência dos seus dias, houve um momento em que o frio e a solidão de Baróvia cederam por algumas horas. Perto das águas escuras do Lago Zarovich — ou junto a uma fogueira abrigada na estrada — você dividiu o calor das brasas, o pouco que havia para comer e palavras que raramente se dizem em voz alta com um viajante Vistani. Entre vocês nasceu uma confiança rara: ele o ajudou quando o vale fechava o cerco, e vocês firmaram um laço real de companheirismo.</p>`,
+      extraBlock: `<div class="sub-scene-block"><h4>O Desaparecimento</h4><p style="font-size: 0.96rem; color: #ded6ca;">Mas a paz durou pouco. Uma noite, o ar mudou com o cheiro de pelo molhado e terra revirada, e uivos rasgaram a mata. Quando o silêncio voltou, o Vistani havia desaparecido — arrastado vivo em direção às encostas onde os lobisomens mantêm sua toca, deixando para trás apenas sinais confusos, uma trilha arrastada e a sensação de que o tempo está contra ele.</p></div>`,
+      promptLabel: 'Diante do desaparecimento dele, o que você faz para tentar encontrá-lo e entender o que houve?',
+      options: [
+        {
+          title: 'Sigo o rastro físico na lama e nas árvores, lendo marcas de garras, arrastos e direção da fuga',
+          desc: 'Você ignora o pavor da noite, examina de perto o ângulo das pegadas, os tufos de pelo ou pano presos nos espinhos e a forma como o corpo foi arrastado para reconstruir o trajeto exato rumo às cavernas do norte.',
+          pillLabel: 'Reação ao Desaparecimento',
+          pillValue: 'Rastreador da Trilha da Matilha',
+          reveal: 'Você reconstruiu a direção exata para onde a matilha o levou e confirmou pelos sinais na terra que ele foi arrastado vivo para a Toca dos Lobisomens, não morto no local.',
+          storyFrag: 'teve um laço de confiança rompido quando seu companheiro Vistani foi capturado por lobisomens, seguindo imediatamente os arrastos na lama até confirmar que ele foi levado vivo para o covil'
+        },
+        {
+          title: 'Investigo o acampamento, os pertences deixados para trás e o que ele estava buscando antes de sumir',
+          desc: 'Em vez de correr às cegas na escuridão, você revira o ponto onde estavam, examina o que ficou caído no barro e relembra cada detalhe do que ele comentou sobre o vale e sobre o próprio povo antes do ataque.',
+          pillLabel: 'Reação ao Desaparecimento',
+          pillValue: 'Investigador do Motivo e Pertences',
+          reveal: 'Você descobriu que ele não foi atacado por mero acaso — carregava informações e preocupações ligadas ao seu povo antes de ser levado para a toca.',
+          storyFrag: 'investigou minuciosamente os pertences deixados para trás após o rapto do seu companheiro Vistani, descobrindo que ele buscava algo importante antes de ser arrastado para a toca'
+        },
+        {
+          title: 'Procuro testemunhas e viajantes nos arredores para cruzar relatos sobre a matilha',
+          desc: 'Você leva o desaparecimento para quem conhece a região, fazendo perguntas diretas e observando reações — separando boatos assustados de informações reais sobre o comportamento dos lobisomens perto de Krezk.',
+          pillLabel: 'Reação ao Desaparecimento',
+          pillValue: 'Caçador de Relatos e Pistas Locais',
+          reveal: 'Você ouviu relatos consistentes sobre a toca nas montanhas e percebeu que precisaria de alguém que conhecesse os hábitos da matilha por dentro para resgatá-lo vivo.',
+          storyFrag: 'cruzou relatos nos arredores após o rapto de seu amigo Vistani, concluindo que precisaria de aliados que conhecessem a matilha para tirá-lo vivo da toca'
+        },
+        {
+          title: 'Marco o local, preparo minhas armas e sigo em frente sob juramento de não deixá-lo para trás',
+          desc: 'Você registra o ponto exato onde o laço foi quebrado, ajusta seu equipamento em silêncio e assume o resgate como um compromisso inegociável — sabendo que sozinho não bastará, mas decidido a não recuar.',
+          pillLabel: 'Reação ao Desaparecimento',
+          pillValue: 'Juramento Inabalável de Resgate',
+          reveal: 'Você carrega uma determinação firme de tirá-lo vivo da toca e segue rumo a Krezk buscando companheiros à altura do desafio.',
+          storyFrag: 'jurou não abandonar seu companheiro Vistani após vê-lo ser levado pelos lobisomens, marchando para o oeste em busca de aliados capazes de invadir a toca'
+        }
+      ]
+    },
+    {
+      type: 'choice',
+      tag: 'Cena VI • Ação e Relíquia',
+      title: 'O Que Você Fez e O Item Mágico Que Acarretou',
+      narration: `<p>Com o rastro do Vistani na cabeça e os perigos das estradas e matilhas fechando o cerco, você não avançou de mãos vazias. Antes de subir para as encostas de Krezk, uma situação crítica exigiu uma decisão arriscada sua — e a forma como você agiu naquele momento deixou em suas mãos um verdadeiro item mágico de poder arcano.</p>
+                  <p>Qual atitude você tomou e qual item mágico acabou conquistando?</p>`,
+      options: [
+        {
+          title: 'Vasculhei ruínas antigas na névoa, sem recuar diante do que se ocultava nas sombras',
+          desc: 'Você avançou por entre pedras cobertas de musgo e ruínas silenciosas onde o ar parecia denso demais, recuperando um objeto de vidro e latão preservado entre os escombros que reage ao que está oculto na escuridão.',
+          pillLabel: 'Item Mágico (D&D 5e)',
+          pillValue: 'Lantern of Revealing (Lanterna da Revelação)',
+          reveal: 'Item Mágico adquirido: Lantern of Revealing (Lanterna da Revelação — D&D 5e). Sua luz brilhante revela criaturas e objetos invisíveis num raio de 9 metros.',
+          storyFrag: 'arriscou-se em ruínas cobertas de névoa e recuperou uma Lantern of Revealing, capaz de expor o que se oculta no escuro'
+        },
+        {
+          title: 'Negociei um favor arriscado na estrada e recusei moedas em troca de proteção real',
+          desc: 'Você escoltou ou resgatou pertences de um viajante encurralado nas sombras e recusou moedas — que de nada valem aqui — exigindo em troca uma relíquia que mantivesse sua pele inteira.',
+          pillLabel: 'Item Mágico (D&D 5e)',
+          pillValue: 'Cloak of Protection (Manto da Proteção)',
+          reveal: 'Item Mágico adquirido: Cloak of Protection (Manto da Proteção — D&D 5e). Concede +1 na CA e +1 em todos os testes de resistência enquanto vestido e sintonizado.',
+          storyFrag: 'recusou ouro inútil em um favor perigoso na estrada para garantir um Cloak of Protection que reforça sua defesa contra as garras do vale'
+        },
+        {
+          title: 'Investiguei um santuário esquecido marcado por sinais antigos sem temer a escuridão',
+          desc: 'Em vez de contornar um altar quebrado onde o vento uivava diferente, você entrou, decifrou as inscrições gastas e reivindicou um pequeno talismã que ainda pulsava com sorte e vitalidade.',
+          pillLabel: 'Item Mágico (D&D 5e)',
+          pillValue: 'Stone of Good Luck (Pedra da Boa Sorte)',
+          reveal: 'Item Mágico adquirido: Stone of Good Luck / Luckstone (Pedra da Boa Sorte — D&D 5e). Concede +1 em testes de habilidade e testes de resistência enquanto estiver com você.',
+          storyFrag: 'investigou um santuário esquecido nas colinas e reivindicou uma Stone of Good Luck que ainda pulsa com fortuna discreta'
+        },
+        {
+          title: 'Enfrentei emboscadas noturnas na mata e recuperei vestes tecidas para sumir na névoa',
+          desc: 'Depois de escapar por pouco de batedores na mata fechada, você recuperou e ajustou um tecido élfico cinzento que absorve a luz fraca da neblina e abafa o contorno do corpo.',
+          pillLabel: 'Item Mágico (D&D 5e)',
+          pillValue: 'Cloak of Elvenkind (Manto Élfico)',
+          reveal: 'Item Mágico adquirido: Cloak of Elvenkind (Manto Élfico — D&D 5e). Concede vantagem em testes de Destreza (Furtividade) para se esconder quando o capuz está erguido.',
+          storyFrag: 'sobreviveu a emboscadas na mata fechada e conquistou um Cloak of Elvenkind, permitindo que seus passos desapareçam na névoa'
+        }
+      ]
+    },
+    {
+      type: 'tarokka',
+      tag: 'Cena VII • A Tenda de Madame Eva',
+      title: 'O Acaso das Cartas de Tarokka',
+      narration: `<p>Em meio à sua travessia pelo vale, o caminho o levou diante de <strong>Madame Eva</strong> — a anciã Vistani de olhar calmo e penetrante que lê os fios invisíveis de Baróvia através das cartas de Tarokka.</p>
+                  <p>A leitura dela não trata do Vistani desaparecido na toca nem dos grandes artefatos procurados pelo grupo: o baralho se abre diante de você para revelar <strong>um sinal do que está por vir no seu caminho</strong> — o tom das escolhas e provações que o aguardam adiante.</p>`,
+      options: []
+    },
+    {
+      type: 'choice',
+      tag: 'Cena VIII • Por Trás da Madeira Fechada de Krezk',
+      title: 'Onde Você Foi na Aldeia, O Que Viu e o Segredo',
+      narration: `<p>A madeira pesada dos portões de <strong>Krezk</strong> range ao ceder — ou você encontra passagem por trás das paliçadas fechadas — e o cheiro de pinheiro molhado, terra revirada e fumaça baixa toma conta dos seus sentidos. A aldeia parece contida a ferro e fogo: hortas apertadas entre casas de pedra e madeira escura, janelas estreitas que parecem olhos fechados e, bem acima da encosta, o sino abafado da Abadia ecoando pela névoa.</p>
+                  <p>Antes de qualquer encontro na aldeia, você anda por um ponto específico de Krezk, vê coisas que os moradores não mostram a qualquer visitante e descobre um segredo que muda a forma como você enxerga o lugar. Por onde você andou em Krezk e o que descobriu lá dentro?</p>`,
+      options: [
+        {
+          title: 'Subi até o antigo santuário junto à piscina de águas claras no alto da vila',
+          desc: 'Você seguiu a trilha estreita até a nascente cristalina sob um gazebo de madeira gasto; ali viu moradores deixando oferendas em silêncio absoluto, evitando falar alto perto da água e olhando para o alto do penhasco com um misto de devoção e pavor.',
+          pillLabel: 'Segredo Visto em Krezk',
+          pillValue: 'O Santuário da Piscina e o Medo da Abadia',
+          reveal: 'Segredo descoberto em Krezk: A água da piscina guarda uma bênção antiga ligada a Santa Markovia, mas o povo da aldeia vive aterrorizado pelo que desce da Abadia no penhasco logo acima.',
+          storyFrag: 'cruzou os portões de Krezk e subiu em silêncio até o santuário da piscina cristalina, flagrando moradores fazendo oferendas mudas sob a sombra ameaçadora da Abadia'
+        },
+        {
+          title: 'Fui até os fundos das adegas e depósitos fechados perto do centro da vila',
+          desc: 'Entre barris vazios empilhados às pressas e portas reforçadas, você flagrou uma discussão abafada dos líderes da aldeia sobre falta de mantimentos e viu com os próprios olhos que as reservas de vinho secaram por completo.',
+          pillLabel: 'Segredo Visto em Krezk',
+          pillValue: 'Adegas Vazias e a Crise do Vinho',
+          reveal: 'Segredo descoberto em Krezk: Não resta uma única gota de vinho da vinícola Mago dos Vinhos na aldeia — e a paciência e a sanidade dos moradores estão por um fio.',
+          storyFrag: 'infiltrou-se pelos fundos das adegas comunitárias de Krezk e viu barris vazios empilhados sob racionamento tenso, descobrindo que o abastecimento de vinho secou por completo'
+        },
+        {
+          title: 'Rondei os fundos das casas, o cemitério silencioso e a borda interna das paliçadas',
+          desc: 'Caminhando perto do muro interno, você viu sepulturas recentes sem alarde, famílias trancando portas e estábulos muito antes do anoitecer e vigias apontando nervosos tanto para a montanha quanto para a floresta.',
+          pillLabel: 'Segredo Visto em Krezk',
+          pillValue: 'Sepulturas Silenciosas e Cerco da Matilha',
+          reveal: 'Segredo descoberto em Krezk: A aldeia sofre perdas silenciosas que ninguém admite em voz alta — e os guardas sabem perfeitamente que a matilha da Toca dos Lobisomens ronda as encostas próximas.',
+          storyFrag: 'rondou a borda interna das paliçadas e o cemitério silencioso de Krezk, vendo sepulturas recentes e vigias apavorados com o cerco constante da matilha nas encostas'
+        },
+        {
+          title: 'Aproximei-me da base da trilha íngreme que sobe para a Abadia no penhasco',
+          desc: 'No pé da subida rochosa que leva à Abadia de Santa Markovia, você viu marcas irregulares na lama úmida — pegadas desiguais, metade humanas e metade deformadas — e ouviu risadas e uivos abafados vindos do alto em meio à neblina.',
+          pillLabel: 'Segredo Visto em Krezk',
+          pillValue: 'As Criaturas na Trilha da Abadia',
+          reveal: 'Segredo descoberto em Krezk: Quem habita a Abadia acima da aldeia não são monges comuns, mas presenças deformadas e antinaturais ligadas ao misterioso Abade daquele lugar.',
+          storyFrag: 'examinou o pé da trilha íngreme rumo à Abadia acima de Krezk, vendo pegadas deformadas na lama e ouvindo sons desumanos vindos do penhasco'
+        }
+      ]
+    },
+    {
+      type: 'choice',
+      tag: 'Cena IX • O Rastro nas Encostas e a Postura em Krezk',
+      title: 'O Que Você Observou Sobre a Toca e Sua Postura na Aldeia',
+      narration: `<p>Com o segredo que você acabou de descobrir por trás das paliçadas de <strong>Krezk</strong> ainda fresco na mente, você volta sua atenção para o motivo que o trouxe até as montanhas do oeste: tirar seu companheiro Vistani vivo da <strong>Toca dos Lobisomens</strong>.</p>
+                  <p>Ao passar pelas encostas próximas ao covil antes de se recolher em Krezk, você observou sinais que podem ajudar na invasão, embora uma impressão errada também tenha ficado na sua cabeça. O que você descobriu sobre a toca e qual postura adota agora dentro da aldeia?</p>`,
+      options: [
+        {
+          title: 'Localizei uma fenda estreita nas rochas acima da caverna — e mantenho postura direta e franca na aldeia',
+          desc: 'Você encontrou uma abertura estreita nas pedras acima da entrada principal por onde passa corrente de ar; circula por Krezk sem esconder sua urgência, pronto para agir assim que surgir oportunidade de resgate.',
+          pillLabel: 'Pista da Toca & Postura',
+          pillValue: 'Fenda nas Rochas + Postura Franca',
+          reveal: 'Você traz uma pista útil sobre uma fenda lateral na toca — mas carrega uma crença falsa sobre fogo comum ferir lobisomens.',
+          werewolfIntel: 'O QUE VOCÊ SABE (ÚTIL): Você localizou uma fenda estreita nas rochas acima da caverna principal por onde o vento entra (possível acesso furtivo). SEU PONTO CEGO (ERRO): Você acredita que lâminas aquecidas no fogo ferem lobisomens tão bem quanto prata.',
+          storyFrag: 'manteve uma postura direta e franca dentro de Krezk, guardando o mapa mental de uma fenda estreita nas rochas acima da Toca dos Lobisomens'
+        },
+        {
+          title: 'Confirmei que há prisioneiros vivos no fundo do covil — e observo tudo em vigília cautelosa',
+          desc: 'Pelos rastros e restos de suprimentos levados para dentro, você sabe que a matilha mantém cativos vivos no fundo das cavernas; permanece atento aos movimentos da aldeia, medindo cada passo antes de se expor.',
+          pillLabel: 'Pista da Toca & Postura',
+          pillValue: 'Prova de Cativos Vivos + Vigília Cautelosa',
+          reveal: 'Você confirmou que há prisioneiros vivos no fundo da toca — mas subestima o tamanho real da matilha.',
+          werewolfIntel: 'O QUE VOCÊ SABE (ÚTIL): Você confirmou pelos rastros e restos de suprimentos que a matilha mantém prisioneiros vivos no fundo das cavernas, provando que ainda há tempo para resgatar o Vistani. SEU PONTO CEGO (ERRO): Pelas pegadas externas, você estima haver apenas quatro ou cinco lobisomens no covil (na verdade são bem mais).',
+          storyFrag: 'permaneceu em vigília cautelosa dentro de Krezk, trazendo a prova concreta de que a matilha mantém prisioneiros vivos no fundo do covil'
+        },
+        {
+          title: 'Observei o horário noturno em que os batedores deixam a toca — e sigo focado na rotina da matilha',
+          desc: 'Você viu que pouco após o anoitecer parte da matilha sai para patrulhar as estradas, deixando o interior menos guarnecido; mantém-se concentrado nos horários e nos preparativos para o avanço contra o covil.',
+          pillLabel: 'Pista da Toca & Postura',
+          pillValue: 'Horário de Ronda + Foco na Matilha',
+          reveal: 'Você observou o horário de saída dos batedores da toca — mas acredita em superstições camponesas sobre alho e ervas.',
+          werewolfIntel: 'O QUE VOCÊ SABE (ÚTIL): Você observou o horário após o anoitecer em que os batedores saem para rondar as estradas, deixando o interior da toca menos guarnecido. SEU PONTO CEGO (ERRO): Você ouviu de aldeões que alho e ervas amargas afastam licantropos (superstição falsa em Baróvia).',
+          storyFrag: 'manteve-se focado nos horários de ronda da matilha dentro de Krezk, sabendo o momento noturno em que os batedores deixam o interior da toca menos guarnecido'
+        }
+      ]
+    }
+  ];
+}
+
+function startJourney() {
+  const nameInput = document.getElementById('char-name').value.trim();
+  const classInput = document.getElementById('char-class').value.trim();
+  if (!nameInput || !classInput) {
+    showToast('Preencha o Nome e a Classe do personagem para iniciar.');
+    return;
+  }
+  state.charName = nameInput;
+  state.charClass = classInput;
+  state.currentScene = 0;
+
+  document.getElementById('setup-screen').classList.add('hidden');
+  document.getElementById('scene-screen').classList.remove('hidden');
+  renderScene();
+}
+
+function toggleOptionalRp() {
+  state.rpOpen = !state.rpOpen;
+  document.getElementById('optional-rp-wrap').classList.toggle('hidden', !state.rpOpen);
+  document.getElementById('toggle-icon').textContent = state.rpOpen ? '－' : '＋';
+}
+
+function renderScene() {
+  const scenes = getScenes();
+  const idx = state.currentScene;
+  const scene = scenes[idx];
+
+  document.getElementById('progress-title').textContent = `Cena ${idx + 1} de ${scenes.length}`;
+  const pct = Math.round((idx / scenes.length) * 100);
+  document.getElementById('progress-percent').textContent = `${pct}% concluído`;
+  document.getElementById('progress-fill').style.width = `${pct}%`;
+
+  document.getElementById('scene-tag').textContent = scene.tag;
+  document.getElementById('scene-title').textContent = scene.title;
+  document.getElementById('scene-narration').innerHTML = scene.narration;
+
+  const extraBlock = document.getElementById('scene-extra-block');
+  extraBlock.innerHTML = scene.extraBlock || '';
+
+  const saved = state.answers[idx] || { optionIndex: null, rpText: '' };
+  document.getElementById('player-rp').value = saved.rpText || '';
+
+  if (saved.rpText && saved.rpText.trim().length > 0) {
+    state.rpOpen = true;
+    document.getElementById('optional-rp-wrap').classList.remove('hidden');
+    document.getElementById('toggle-icon').textContent = '－';
+  }
+
+  const optionsContainer = document.getElementById('options-list');
+  const tarokkaArea = document.getElementById('tarokka-area');
+  const promptLabel = document.getElementById('scene-prompt-label');
+
+  optionsContainer.innerHTML = '';
+
+  if (scene.type === 'tarokka') {
+    optionsContainer.classList.add('hidden');
+    promptLabel.classList.add('hidden');
+    tarokkaArea.classList.remove('hidden');
+
+    const cardFrame = document.getElementById('tarokka-result-card');
+    const drawBtn = document.getElementById('btn-draw-tarokka');
+
+    if (state.drawnTarokka) {
+      drawBtn.classList.add('hidden');
+      cardFrame.classList.remove('hidden');
+      cardFrame.innerHTML = `
+        <div class="tarokka-deck-tag">${state.drawnTarokka.deck}</div>
+        <div class="tarokka-card-name">${state.drawnTarokka.name}</div>
+        <div class="tarokka-card-sub">${state.drawnTarokka.sub}</div>
+        <div class="tarokka-reading">${state.drawnTarokka.omen}</div>
+      `;
+    } else {
+      drawBtn.classList.remove('hidden');
+      cardFrame.classList.add('hidden');
+    }
+  } else {
+    tarokkaArea.classList.add('hidden');
+    optionsContainer.classList.remove('hidden');
+    promptLabel.classList.remove('hidden');
+    promptLabel.textContent = scene.promptLabel || 'Diante dessa situação, qual decisão molda o seu destino?';
+
+    scene.options.forEach((opt, oIdx) => {
+      const div = document.createElement('div');
+      div.className = 'option-card' + (saved.optionIndex === oIdx ? ' selected' : '');
+      div.innerHTML = `
+        <div class="option-title"><span>◈</span> ${opt.title}</div>
+        <div class="option-desc">${opt.desc}</div>
+      `;
+      div.onclick = () => selectOption(oIdx);
+      optionsContainer.appendChild(div);
+    });
+  }
+
+  document.getElementById('btn-prev').style.visibility = idx === 0 ? 'hidden' : 'visible';
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.textContent = idx === scenes.length - 1
+    ? 'Concluir Jornada e Gerar Dossiê ✦'
+    : 'Confirmar e Avançar ➔';
+}
+
+function drawTarokkaCard() {
+  if (state.drawnTarokka) return;
+  const randomIndex = Math.floor(Math.random() * TAROKKA_DECK.length);
+  state.drawnTarokka = TAROKKA_DECK[randomIndex];
+  const idx = state.currentScene;
+  const currentRp = document.getElementById('player-rp').value;
+  state.answers[idx] = { optionIndex: randomIndex, rpText: currentRp };
+  renderScene();
+}
+
+function selectOption(oIdx) {
+  const idx = state.currentScene;
+  const currentRp = document.getElementById('player-rp').value;
+  state.answers[idx] = { optionIndex: oIdx, rpText: currentRp };
+  renderScene();
+}
+
+function prevScene() {
+  saveCurrentRp();
+  if (state.currentScene > 0) {
+    state.currentScene--;
+    renderScene();
+  }
+}
+
+function nextScene() {
+  const scenes = getScenes();
+  const idx = state.currentScene;
+  const scene = scenes[idx];
+
+  if (scene.type === 'tarokka') {
+    if (!state.drawnTarokka) {
+      showToast('Puxe sua carta de Tarokka com Madame Eva antes de continuar.');
+      return;
+    }
+  } else {
+    const saved = state.answers[idx];
+    if (!saved || saved.optionIndex === null) {
+      showToast('Escolha uma das decisões da cena antes de avançar.');
+      return;
+    }
+  }
+
+  saveCurrentRp();
+
+  if (idx < scenes.length - 1) {
+    state.currentScene++;
+    renderScene();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } else {
+    buildSummary();
+  }
+}
+
+function saveCurrentRp() {
+  const idx = state.currentScene;
+  if (!state.answers[idx]) {
+    state.answers[idx] = { optionIndex: null, rpText: '' };
+  }
+  state.answers[idx].rpText = document.getElementById('player-rp').value.trim();
+}
+
+function buildSummary() {
+  const scenes = getScenes();
+  document.getElementById('scene-screen').classList.add('hidden');
+  document.getElementById('result-screen').classList.remove('hidden');
+
+  document.getElementById('res-char-title').textContent = `${state.charName}`;
+  document.getElementById('res-char-subtitle').textContent = `${state.charClass} • Jornada Pré-Sessão em Krezk`;
+
+  const pillsContainer = document.getElementById('res-pills');
+  pillsContainer.innerHTML = '';
+
+  const s = {};
+  scenes.forEach((sc, idx) => {
+    if (sc.type === 'tarokka') {
+      s[idx] = {
+        pillLabel: 'Presságio de Madame Eva',
+        pillValue: state.drawnTarokka.name,
+        title: `${state.drawnTarokka.name} (${state.drawnTarokka.sub})`,
+        reveal: state.drawnTarokka.omen,
+        storyFrag: `ouviu de Madame Eva o presságio da carta ${state.drawnTarokka.name} (${state.drawnTarokka.sub}) sobre as escolhas que o aguardam adiante`
+      };
+    } else {
+      s[idx] = sc.options[state.answers[idx].optionIndex];
+    }
+
+    const pill = document.createElement('div');
+    pill.className = 'summary-pill';
+    pill.innerHTML = `<strong>${s[idx].pillLabel}</strong><span>${s[idx].pillValue}</span>`;
+    pillsContainer.appendChild(pill);
+  });
+
+  const storyHtml = `
+    <p><strong>${state.charName}</strong> (${state.charClass}) ${s[0].storyFrag}. Em seus primeiros passos pelo domínio sombrio, ${s[1].storyFrag}. Pouco depois, na Estrada Velha Svalich, ${s[2].storyFrag}.</p>
+    <p>Ao longo da travessia, ${state.charName} ${s[3].storyFrag}. O ponto de virada ocorreu quando ${s[4].storyFrag}. Diante dos perigos fechando o cerco, ${state.charName} ${s[5].storyFrag}.</p>
+    <p>Antes de alcançar as montanhas do oeste, ${state.charName} ${s[6].storyFrag}. Já dentro das paliçadas da aldeia, ${s[7].storyFrag}. Por fim, ${s[8].storyFrag}.</p>
+  `;
+  document.getElementById('res-story').innerHTML = storyHtml;
+
+  document.getElementById('res-werewolf-intel').textContent = s[8].werewolfIntel;
+
+  const timelineContainer = document.getElementById('res-timeline');
+  timelineContainer.innerHTML = '';
+
+  scenes.forEach((sc, idx) => {
+    const ans = state.answers[idx] || {};
+    const opt = s[idx];
+    const item = document.createElement('div');
+    item.className = 'timeline-item';
+    item.innerHTML = `
+      <h4>${sc.tag} — ${opt.title}</h4>
+      <p style="font-size: 0.96rem; color: var(--text-muted);">${opt.reveal}</p>
+      ${ans.rpText ? `<div class="rp-quote"><strong>Ação / Fala do Personagem:</strong> “${escapeHtml(ans.rpText)}”</div>` : ''}
+    `;
+    timelineContainer.appendChild(item);
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function copyFullText() {
+  const scenes = getScenes();
+  const s = {};
+  scenes.forEach((sc, idx) => {
+    if (sc.type === 'tarokka') {
+      s[idx] = {
+        pillLabel: 'Presságio de Madame Eva',
+        pillValue: state.drawnTarokka.name,
+        title: `${state.drawnTarokka.name} (${state.drawnTarokka.sub})`,
+        reveal: state.drawnTarokka.omen,
+        storyFrag: `ouviu de Madame Eva o presságio da carta ${state.drawnTarokka.name} (${state.drawnTarokka.sub}) sobre as escolhas que o aguardam adiante`
+      };
+    } else {
+      s[idx] = sc.options[state.answers[idx].optionIndex];
+    }
+  });
+
+  let text = `=== CRÔNICA DAS BRUMAS — JORNADA PRÉVIA EM BARÓVIA ===
+`;
+  text += `Personagem: ${state.charName} (${state.charClass})
+
+`;
+
+  scenes.forEach((sc, idx) => {
+    text += `• ${s[idx].pillLabel}: ${s[idx].pillValue}
+`;
+  });
+
+  text += `
+--- RELATO COMPLETO DA JORNADA ---
+`;
+  text += `${state.charName} (${state.charClass}) ${s[0].storyFrag}. Em seus primeiros passos pelo domínio sombrio, ${s[1].storyFrag}. Pouco depois, na Estrada Velha Svalich, ${s[2].storyFrag}.
+`;
+  text += `Ao longo da travessia, ${state.charName} ${s[3].storyFrag}. O ponto de virada ocorreu quando ${s[4].storyFrag}. Diante dos perigos fechando o cerco, ${state.charName} ${s[5].storyFrag}.
+`;
+  text += `Antes de alcançar as montanhas do oeste, ${state.charName} ${s[6].storyFrag}. Já dentro das paliçadas da aldeia, ${s[7].storyFrag}. Por fim, ${s[8].storyFrag}.
+
+`;
+
+  text += `--- PISTA SOBRE A TOCA DOS LOBISOMENS ---
+`;
+  text += `${s[8].werewolfIntel}
+
+`;
+
+  text += `--- CONSEQUÊNCIAS E DESCOBERTAS POR CENA ---
+`;
+  scenes.forEach((sc, idx) => {
+    const ans = state.answers[idx] || {};
+    const opt = s[idx];
+    text += `${idx + 1}. ${sc.title}: ${opt.title}
+`;
+    text += `   Consequência: ${opt.reveal}
+`;
+    if (ans.rpText) {
+      text += `   O que fez/disse: "${ans.rpText}"
+`;
+    }
+  });
+
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('Texto completo copiado! Cole no WhatsApp ou Discord do Mestre.');
+  }).catch(() => {
+    showToast('Não foi possível copiar automaticamente. Use o botão Gerar PDF.');
+  });
+}
+
+function restartAll() {
+  state.currentScene = 0;
+  state.drawnTarokka = null;
+  state.answers = {};
+  document.getElementById('result-screen').classList.add('hidden');
+  document.getElementById('setup-screen').classList.remove('hidden');
+}
+
+function showToast(msg) {
+  const existing = document.querySelector('.toast');
+  if (existing) existing.remove();
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3500);
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[m]));
+}
+</script>
+</body>
+</html>
