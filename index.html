@@ -685,7 +685,7 @@
       </div>
 
       <div class="revelation-box" style="margin-bottom: 22px;">
-        <h4>O Que Você Sabe Sobre a Toca dos Lobisomens (e Seu Ponto Cego)</h4>
+        <h4>O Que Você Observou Sobre a Toca dos Lobisomens</h4>
         <p id="res-werewolf-intel"></p>
       </div>
 
@@ -1117,27 +1117,27 @@ function getScenes() {
           desc: 'Você encontrou uma abertura estreita nas pedras acima da entrada principal por onde passa corrente de ar; circula por Krezk sem esconder sua urgência, pronto para agir assim que surgir oportunidade de resgate.',
           pillLabel: 'Pista da Toca & Postura',
           pillValue: 'Fenda nas Rochas + Postura Franca',
-          reveal: 'Você traz uma pista útil sobre uma fenda lateral na toca — mas carrega uma crença falsa sobre fogo comum ferir lobisomens.',
-          werewolfIntel: 'O QUE VOCÊ SABE (ÚTIL): Você localizou uma fenda estreita nas rochas acima da caverna principal por onde o vento entra (possível acesso furtivo). SEU PONTO CEGO (ERRO): Você acredita que lâminas aquecidas no fogo ferem lobisomens tão bem quanto prata.',
-          storyFrag: 'manteve uma postura direta e franca dentro de Krezk, guardando o mapa mental de uma fenda estreita nas rochas acima da Toca dos Lobisomens'
+          reveal: 'Você guardou o registro do que observou nas encostas próximas ao covil antes de se recolher em Krezk.',
+          werewolfClue: 'Você localizou uma fenda estreita nas rochas acima da caverna principal por onde o vento entra (possível acesso furtivo).',
+          storyFrag: 'manteve uma postura direta e franca dentro de Krezk, guardando o registro de uma fenda estreita nas rochas acima da Toca dos Lobisomens'
         },
         {
           title: 'Confirmei que há prisioneiros vivos no fundo do covil — e observo tudo em vigília cautelosa',
           desc: 'Pelos rastros e restos de suprimentos levados para dentro, você sabe que a matilha mantém cativos vivos no fundo das cavernas; permanece atento aos movimentos da aldeia, medindo cada passo antes de se expor.',
           pillLabel: 'Pista da Toca & Postura',
           pillValue: 'Prova de Cativos Vivos + Vigília Cautelosa',
-          reveal: 'Você confirmou que há prisioneiros vivos no fundo da toca — mas subestima o tamanho real da matilha.',
-          werewolfIntel: 'O QUE VOCÊ SABE (ÚTIL): Você confirmou pelos rastros e restos de suprimentos que a matilha mantém prisioneiros vivos no fundo das cavernas, provando que ainda há tempo para resgatar o Vistani. SEU PONTO CEGO (ERRO): Pelas pegadas externas, você estima haver apenas quatro ou cinco lobisomens no covil (na verdade são bem mais).',
-          storyFrag: 'permaneceu em vigília cautelosa dentro de Krezk, trazendo a prova concreta de que a matilha mantém prisioneiros vivos no fundo do covil'
+          reveal: 'Você guardou o registro do que observou nas encostas próximas ao covil antes de se recolher em Krezk.',
+          werewolfClue: 'Você confirmou pelos rastros e restos de suprimentos que a matilha mantém prisioneiros vivos no fundo das cavernas, indicando que ainda há tempo para resgatar o Vistani.',
+          storyFrag: 'permaneceu em vigília cautelosa dentro de Krezk, guardando a constatação de que a matilha mantém prisioneiros vivos no fundo do covil'
         },
         {
           title: 'Observei o horário noturno em que os batedores deixam a toca — e sigo focado na rotina da matilha',
           desc: 'Você viu que pouco após o anoitecer parte da matilha sai para patrulhar as estradas, deixando o interior menos guarnecido; mantém-se concentrado nos horários e nos preparativos para o avanço contra o covil.',
           pillLabel: 'Pista da Toca & Postura',
           pillValue: 'Horário de Ronda + Foco na Matilha',
-          reveal: 'Você observou o horário de saída dos batedores da toca — mas acredita em superstições camponesas sobre alho e ervas.',
-          werewolfIntel: 'O QUE VOCÊ SABE (ÚTIL): Você observou o horário após o anoitecer em que os batedores saem para rondar as estradas, deixando o interior da toca menos guarnecido. SEU PONTO CEGO (ERRO): Você ouviu de aldeões que alho e ervas amargas afastam licantropos (superstição falsa em Baróvia).',
-          storyFrag: 'manteve-se focado nos horários de ronda da matilha dentro de Krezk, sabendo o momento noturno em que os batedores deixam o interior da toca menos guarnecido'
+          reveal: 'Você guardou o registro do que observou nas encostas próximas ao covil antes de se recolher em Krezk.',
+          werewolfClue: 'Você observou o horário após o anoitecer em que os batedores saem para rondar as estradas, deixando o interior da toca menos guarnecido.',
+          storyFrag: 'manteve-se focado nos horários de ronda da matilha dentro de Krezk, guardando o horário noturno em que os batedores deixam o interior da toca menos guarnecido'
         }
       ]
     }
@@ -1344,7 +1344,7 @@ function buildSummary() {
   `;
   document.getElementById('res-story').innerHTML = storyHtml;
 
-  document.getElementById('res-werewolf-intel').textContent = s[8].werewolfIntel;
+  document.getElementById('res-werewolf-intel').textContent = s[8].werewolfClue;
 
   const timelineContainer = document.getElementById('res-timeline');
   timelineContainer.innerHTML = '';
